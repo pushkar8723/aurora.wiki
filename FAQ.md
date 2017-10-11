@@ -1,5 +1,5 @@
 ### Cannot access any links except the homepage
-You need to enable url-rewrite module for apache. Just follow following steps.
+Just follow following steps.
 
 First, we need to activate mod_rewrite. It's available but not enabled with a clean Apache 2 installation.
 
