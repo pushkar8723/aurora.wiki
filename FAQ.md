@@ -1,0 +1,30 @@
+### Cannot access any links except the homepage
+You need to enable url-rewrite module for apache. Just follow following steps.
+First, we need to activate mod_rewrite. It's available but not enabled with a clean Apache 2 installation.
+
+```$ sudo a2enmod rewrite```
+
+This will activate the module or alert you that the module is already enabled. To put these changes into effect, restart Apache.
+
+```$ sudo systemctl restart apache2```
+
+mod_rewrite is now fully enabled. In the next step we will set up an .htaccess file that we'll use to define rewrite rules for redirects.
+
+Next you will need to allow override for the directory where Aurora is installed.
+```
+    <Directory /var/www/aurora>
+        Options Indexes FollowSymLinks MultiViews
+        AllowOverride All
+        Require all granted
+    </Directory>
+```
+
+Lastly make sure that ```.htaccess``` file is present in your directory.
+
+### How to install judge?
+There are 2 ways to do it:
+* **Recommended**: Follow instructions given on [https://github.com/pushkar8723/Aurora/tree/master/Judge](https://github.com/pushkar8723/Aurora/tree/master/Judge) 
+* **Easy**: Run ```ubuntu_setup.sh``` or ```arch_setup.sh``` found at [https://github.com/pushkar8723/Aurora/tree/master/Judge](https://github.com/pushkar8723/Aurora/tree/master/Judge).
+ You will need to modify db parameters found in file ```<install_directory>/home/judge/judge.py```
+ To start judge, simply run ```$ sudo startjudge```.
+
