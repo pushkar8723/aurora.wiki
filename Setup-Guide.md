@@ -28,13 +28,13 @@ This will create a db named 'aurora_main' and tables inside this database. If yo
 ### Judge Setup
 There are scripts to setup judge and compilers, inside a sandbox (chroot jail) for both ubuntu and arch linux, found in Judge folder of the repository. You need to run it as root user. To run the script in ubuntu, simply go to judge folder and run 
 
-    sudo ./debian_setup.sh
+    sudo ./ubuntu_setup.sh
 
 Similarly, for Arch Linux run arch_setup.sh.
 
 For Ubuntu users script will ask for 
  1. **Architecture of the system:** Enter 1 for 32 bit system and 2 for 64 bit system.
- 2. **Suite name:** This is the version name for ubuntu. It is recommended to use trusty (14.04) as it is an LTS version. But you can enter any other suite name later than precise (12.04).
+ 2. **Suite name:** This is the version name for ubuntu. It is recommended to use trusty (16.04) as it is an LTS version. But you can enter any other suite name later than Xenial Xerus (16.04).
  3. **Target path:** Full path of location where you want to setup judge. Eg. /home/username/judge
  4. **Mirror URL:** Url for Ubuntu repo. By default it takes 'http://archive.ubuntu.com/ubuntu/' but you can give any other url.
  5. **Judge Script Location:** By default it takes the url of github's repo. But you are free to use link to any other repo, in case you are using a forked version of Aurora.
