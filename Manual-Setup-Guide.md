@@ -6,7 +6,7 @@ This guide explains how to set up Aurora on Ubuntu. For Arch Linux, steps are si
 
 <details>
 <summary>
-LAMP Setup (Prerequisite)
+STEP 1: LAMP Setup (Prerequisite)
 </summary>
 Aurora's Web UI runs on PHP and database on MySQL, both are part of the lamp stack. So we need to install a lamp server. To install lamp server run following command
 
@@ -25,7 +25,7 @@ During installation, you will be prompted for server type (choose apache2) and M
 
 <details>
 <summary>
-Database Setup
+STEP 2: Database Setup
 </summary>
 
 Now we can proceed to the installation of the Database. It is recommended to create a separate user for aurora.
@@ -41,7 +41,7 @@ This will create a DB named 'aurora_main' and tables inside this database. If yo
 ***
 
 <details>
-<summary>Judge Setup</summary>
+<summary>STEP 3: Judge Setup</summary>
 There are scripts to setup judge and compilers, inside a sandbox (chroot jail) for both ubuntu and arch Linux, found in Judge folder of the repository. You need to run it as the root user. To run the script in ubuntu, simply go to judge folder and run 
 
     sudo ./ubuntu_setup.sh
@@ -67,7 +67,7 @@ After updating the printed variables, the setup for the judge is complete. You c
 ***
 
 <details>
-<summary>Web UI Setup</summary>
+<summary>STEP 4: Web UI Setup</summary>
 Copy files inside the Web Interface folder to any folder inside /var/www/ to host it. Or configure apache to host the directory where Web Interface folder is located.
 
 Aurora's web interface requires URL rewrite functionality. If you are shown 404 error for various pages then most probably it is disabled. 
@@ -93,7 +93,7 @@ To set a limit of maximum file size that can be uploaded you need to change foll
 ***
 
 <details>
-<summary>Initial Configuration</summary>
+<summary>STEP 5: Initial Configuration</summary>
 
 After all server configuration and database are in place, it is time to edit config.php
 You need to edit the following line in config.php
@@ -115,14 +115,14 @@ Password  : aurora
 ***
 
 <details>
-<summary>Connecting Judge and Web UI</summary>
+<summary>STEP 6: Connecting Judge and Web UI</summary>
 By default, Aurora is configured to look for the judge on 127.0.0.1:8723. If you installed aurora on one system and didn't change host and port configuration in judge.py, then it should automatically connect otherwise you should go to Admin > Judge Settings and update socket settings to point to judge.
 </details>
 
 ***
 
 <details>
-<summary>Load Balancing using multiple systems.</summary>
+<summary>Optional: Load Balancing using multiple systems.</summary>
 Aurora is designed to scale easily to load offered by a school/university on just one system. But in case your load is far more, you can replicate judge and web ui on different systems. For Web UI you can point your domain to multiple boxes where Web UI is installed.
 
 For Judge, however, you will need distributer.py present in the judge folder. It is a simple python script that distributes load to different judges installed. All you need to do is edit line #8 and #47 of distributer.py. Line #8 contains a list of tuples of host and port of various judges. And line #47 is the host and port of distributer. Finally, go Admin > Judge Settings on Web UI and update sockets settings to point to distributer.py.
