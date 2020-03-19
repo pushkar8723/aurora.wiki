@@ -1,6 +1,13 @@
 <details>
-    <summary>Cannot access any links except the homepage</summary>
-Just follow following steps.
+<summary>I am unable to pull docker images</summary>
+
+Just follow our [Docker Setup](https://github.com/pushkar8723/aurora/wiki/Docker-Setup) guide.
+</details>
+
+<details>
+<summary>Can not access any links except the homepage</summary>
+
+Just follow the following steps.
 
 First, we need to activate mod_rewrite. It's available but not enabled with a clean Apache 2 installation.
 
