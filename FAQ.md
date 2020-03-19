@@ -5,6 +5,17 @@ Just follow our [Docker Setup](https://github.com/pushkar8723/aurora/wiki/Docker
 </details>
 
 <details>
+<summary>How to install judge?</summary>
+There are following 3 `docker-compose` files that you can refrence:
+- [Local Testing](https://github.com/pushkar8723/aurora/blob/master/docker-compose.yml)
+- [Development](https://github.com/pushkar8723/aurora/blob/master/docker-compose.dev.yml)
+- [Production](https://github.com/pushkar8723/aurora/blob/master/docker-compose.prod.yml)
+
+If you are not familiar with docker then you can also check our [manually deployment] documentation. But this doc is outdated.
+</details>
+
+
+<details>
 <summary>Can not access any links except the homepage</summary>
 
 Just follow the following steps.
@@ -30,15 +41,3 @@ Next you will need to allow override for the directory where Aurora is installed
 
 Lastly make sure that ```.htaccess``` file is present in your directory.
 </details>
-
-<details>
-    <summary>How to install judge?</summary>
-There are 2 ways to do it:
-
-- **Recommended**: Follow instructions given on [https://github.com/pushkar8723/Aurora/tree/master/Judge](https://github.com/pushkar8723/Aurora/tree/master/Judge) 
-
-- **Easy**: Run ```ubuntu_setup.sh``` or ```arch_setup.sh``` found at [https://github.com/pushkar8723/Aurora/tree/master/Judge](https://github.com/pushkar8723/Aurora/tree/master/Judge).
- You will need to modify db parameters found in file ```<install_directory>/home/judge/judge.py```
- To start judge, simply run ```$ sudo startjudge```.
-</details>
-
