@@ -18,7 +18,7 @@ and the following environment variables for the judge inside the jail you have c
 - AURORA_SQL_PASSWORD_FILE
 - AURORA_SQL_DATABASE_FILE
 
-Note: These variables should be set to a file path on your filesystem and these files should only be readable by the root user. Otherwise, a user may run a malicious code to read environment variables and then these files to get sensitive information.
+Note: These variables should be set to a file path on your filesystem and these files should be readable only by the root user. Otherwise, a user may run a malicious code to read environment variables and then these files to get sensitive information.
 
 ### Move to docker
 
