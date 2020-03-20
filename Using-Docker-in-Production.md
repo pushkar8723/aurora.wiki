@@ -1,6 +1,6 @@
 Running docker images in production requires address concerns around the scalability and security of sensitive information. Aurora's docker images address these concerns out of the box. Both web and judge docker images have environment variables that can be used in conjunction with docker secrets to ensure the security of sensitive information like MySQL credentials.
 
-_Although, the judge can be replicated as many times as required. Web image stores session on the filesystem and thus can be replicated but all containers should be tied to the same host._ I am currently looking for ways to solve this issue and will fix this in a future version.
+> Although, the judge can be replicated as many times as required. Web image stores session on the filesystem and thus can be replicated but all containers should be tied to the same host. I am currently looking for ways to solve this issue and will fix this in a future version.
 
 The following steps are needed to be done to set up Aurora on production.
 
@@ -67,4 +67,4 @@ wget https://github.com/pushkar8723/aurora/blob/master/docker-compose.prod.yml
 docker stack deploy -c docker-compose.prod.yml --with-registry-auth aurora
 ```
 
-This will deploy aurora and run it on port 8080. Your MySQL database will not be accessible as its port is not bound to host. To change these, update or add the relevant section in docker-compose file.
+This will deploy aurora and run it on port 8080. Your MySQL database will not be accessible as its port is not bound to host. To change these, update or add the relevant section in the docker-compose file.
