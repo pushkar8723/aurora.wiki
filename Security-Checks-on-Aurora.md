@@ -7,7 +7,7 @@ For this, we automatically add headers in each response using [.htaccess](https:
 
 ### SQL Injection
 
-We also escape all `$_POST` and `$_GET` variables in each request.
+We also escape all `$_POST` and `$_GET` variables in each request. Aurora doesn't use other http methods.
 > ![sql injection](https://user-images.githubusercontent.com/2996493/77225704-8b541a80-6b97-11ea-9f74-61b3569b4d34.png)
 
 ### Docker Secrets Protection
