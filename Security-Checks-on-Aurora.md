@@ -1,0 +1,25 @@
+On this page, I am documenting down various checks that have been put in place on Aurora. Hoping that in future it may help others figure out loopholes in the system.
+
+### XSS Protection
+
+For this, we automatically add headers in each response using [.htaccess](https://github.com/pushkar8723/aurora/blob/master/Web%20Interface/.htaccess) file
+> ![XSS Protection](https://user-images.githubusercontent.com/2996493/77225679-39ab9000-6b97-11ea-80b8-cfc63c326275.png)
+
+### SQL Injection
+
+We also escape all `$_POST` and `$_GET` variables in each request.
+> ![sql injection](https://user-images.githubusercontent.com/2996493/77225704-8b541a80-6b97-11ea-9f74-61b3569b4d34.png)
+
+### Docker Secrets Protection
+
+Since we started using docker secrets to store MySQL credentials. And also the fact that users can run any code on our system. We needed to protect this information. For this, before executing any user's program, we modify the permission for the files in `/run/secrets` location to be readable only by the root user.
+
+> ![docker secrets protection](https://user-images.githubusercontent.com/2996493/77225786-775ce880-6b98-11ea-8ea8-3b3e984b5c8d.png)
+
+### Fork bombs and other sanity checks
+
+We run all user submitted code by an unprivileged account. This helps in protecting certain sensitive files like the ones where all correct answers are stored. We also limit the max number of processes this user can spawn to 100. This protects against fork bombs.
+
+Finally, we run the program for a limited period after that we kill all processes that might have been spawned by this user to stop any long-running program.
+
+> ![fork bomb](https://user-images.githubusercontent.com/2996493/77225993-88a6f480-6b9a-11ea-9ad6-5e905f10f354.png)
