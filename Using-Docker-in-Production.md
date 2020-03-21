@@ -1,6 +1,6 @@
 Running docker images in production requires address concerns around the scalability and security of sensitive information. Aurora's docker images address these concerns out of the box. Both web and judge docker images have environment variables that can be used in conjunction with docker secrets to ensure the security of sensitive information like MySQL credentials.
 
-> Although the judge can be replicated as many times as required as it works independently for each run, such is not the case for Web Interface. Web containers stores session on the filesystem and thus can be replicated only on the same host with volume mount to same location on the host machine. I am currently looking for ways to solve this limitation and will fix this in a future version.
+> Although the judge can be replicated as many times as required as it works independently for each run, such is not the case for Web Interface. Web containers stores session on the filesystem and thus can be replicated only on the same host with volume mount to the same location on the host machine. If you replicate without volume mount, then the subsequent calls may go to different containers and the user will be logged out. I am currently looking for ways to solve this limitation and will fix this in a future version.
 
 The following steps are needed to be done to set up Aurora on production.
 
