@@ -23,3 +23,5 @@ We run all user submitted code by an unprivileged account. This helps in protect
 Finally, we run the program for a limited period after that we kill all processes that might have been spawned by this user to stop any long-running program.
 
 > ![fork bomb](https://user-images.githubusercontent.com/2996493/77225993-88a6f480-6b9a-11ea-9ad6-5e905f10f354.png)
+
+If you feel that I missed out on certain necessary checks, please [raise an issue](https://github.com/pushkar8723/aurora/issues/new). I will solve it on priority.
