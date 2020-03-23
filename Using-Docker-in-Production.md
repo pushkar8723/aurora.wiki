@@ -70,3 +70,5 @@ docker stack deploy -c docker-compose.prod.yml --with-registry-auth aurora
 This will deploy aurora and run it on port 8080. Your MySQL database will not be accessible as its port is not bound to host. To change these, update or add the relevant section in the docker-compose file.
 
 If you also want to setup SSL Certificates then check our [guide](https://github.com/pushkar8723/aurora/wiki/Setting-up-SSL-certificates).
+
+Even if you are deploying Aurora on just one box, it is recommended that you follow this guide. Check our [security check documentation for docker secrets](https://github.com/pushkar8723/aurora/wiki/Security-Checks-on-Aurora#docker-secrets-protection) to understand why.
