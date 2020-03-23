@@ -18,7 +18,7 @@ We don't do an explicit CSRF check but use cookie policies to safeguard the user
 
 ### Docker Secrets Protection
 
-Since we started using docker secrets to store MySQL credentials. And also the fact that users can run any code on our system. We needed to protect this information. For this, before executing any user's program, we modify the permission for the files in `/run/secrets` location to be readable only by the root user.
+Since we started using docker secrets to store MySQL credentials and also the fact that users can run any code on our system. We needed to protect these credentials. Otherwise, the user can execute a program to get all env variables to get this information. For this, before executing any user's program, we modify the permission for the files in `/run/secrets` location to be readable only by the root user.
 
 > ![docker secrets protection](https://user-images.githubusercontent.com/2996493/77225786-775ce880-6b98-11ea-8ea8-3b3e984b5c8d.png)
 
